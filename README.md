@@ -1,44 +1,28 @@
-# UI REMIX
+# ui-inspo
 
-One design skill for Claude Code and other AI agents, remixed from 60+ design skills, plugins and community notes.
+A small skill for Claude Code and other agents that read `SKILL.md`. It is a lookup list, not a design process: UI and animation libraries, inspiration sites, reference products by category, and four short checklists.
 
-Instead of loading a dozen overlapping skills, UI REMIX gives the agent a small router (`SKILL.md`) and one canonical file per topic: taste and anti-slop, typography, color, layout, accessibility, motion, UI polish, UX writing, design systems, brand, styles, patterns, workflows and UX rules. Duplicated rules were merged into the better wording, conflicts were resolved and recorded, and everything else was kept. It also ships a searchable database (styles, palettes, font pairings, UX guidelines, charts, 22 stacks).
+| File | What it has |
+|---|---|
+| `references/resources.md` | Component libraries, animation libs, inspiration sites, generators |
+| `references/inspiration.md` | Which product to study for animation, onboarding, typography, layout and more |
+| `references/ux-laws.md` | 12 animation principles and 8 UX laws |
+| `references/ai-slop-indicators.md` | 20 signs a UI looks AI-made |
+| `references/unslop-quick-pass.md` | 20-step cleanup order |
+| `references/animation-checklist.md` | 20 animation rules with numbers |
 
 ## Install
 
 ```bash
-npx github:rs4t/ui-remix          # works now, straight from GitHub
-npx ui-remix                      # once published to npm
+git clone https://github.com/rs4t/ui-inspo ~/.claude/skills/ui-inspo
 ```
 
-Options: `--project` (this repo only), `--agents` (`~/.agents/skills`), `--dir <path>`, `--force`. Default target is `~/.claude/skills/ui-remix`. Restart your agent session after installing.
+Per project, clone into `.claude/skills/ui-inspo` instead. Restart the session. Other agents: point them at `SKILL.md`.
 
-## Use
+## Contribute
 
-Just ask for UI work ("redesign this landing page", "audit this form", "pick a palette for a fintech app"). The skill routes to the right file. Search tool (Python 3, stdlib only):
+Pull requests welcome: add a library or site with its URL and one line on what it is good for. Keep entries short and check that the link works.
 
-```bash
-python ~/.claude/skills/ui-remix/scripts/search.py "fintech dashboard" --design-system
-```
+## Licence
 
-## What's inside
-
-`skill/reference/` topics: `taste-anti-slop`, `typography`, `color`, `layout`, `accessibility`, `motion`, `ui-polish`, `writing`, `design-systems`, `brand`, `styles`, `patterns`, `workflows`, `ux-rules`. `skill/SOURCES.md` records what came from where and every merge decision.
-
-## Skills mixed into UI REMIX
-
-**Taste and anti-slop:** design-taste-frontend (v1 and v2), anti-ui-slop, unslop, redesign-existing-projects, frontend-design, frontend-ui-engineering
-**Fundamentals (better-* suite):** better-typography, better-colors, better-layout, better-accessibility, better-writing, better-ui, better-interface, better-icons
-**Motion:** animate, animation-vocabulary, apple-design, design-motion-principles, emil-design-eng, find-animation-opportunities
-**Polish and interface craft:** make-interfaces-feel-better, interface-design
-**Design systems and libraries:** design-system, ui-styling (shadcn + Tailwind), pick-ui-library
-**Brand and generation:** brand, brandkit, design (logo, CIP, banners, icons, social, slides)
-**Style directions:** minimalist-ui, high-end-visual-design, industrial-brutalist-ui, gpt-taste, stitch-design-taste, gradientdeck
-**Workflows:** interface-review, break, build-design, explain-interface, variant, image-to-code, imagegen-frontend-web, imagegen-frontend-mobile, teardown, web-design-guidelines
-**Search database and rules:** ui-ux-pro-max
-**Plugins:** ui-craft, impeccable, open-design (critique)
-**Community notes:** short-form design checklists (UX laws, AI-slop indicators, unslop pass, animation tips) and a curated list of UI libraries and tools
-
-## Credits and licences
-
-UI REMIX is a derivative work. Each source keeps its own authorship and licence, for example unslop by Damir Sokolovsky (CC BY 4.0), the Emil Kowalski, Jakub Krehel and Jhey Tompkins motion lenses, claudekit's brand/design-system/ui-styling/design skills, and UIZZE's anti-ui-slop. See [NOTICE.md](NOTICE.md). Check the licences of the sources before redistributing.
+MIT, see `LICENSE`. Linked libraries and sites have their own licences; check them before copying code.
